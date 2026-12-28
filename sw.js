@@ -1,4 +1,4 @@
-const V='facturas-9282cdf783',A=["./","index.html","estilo.css","app.js","pdfjs.js","pdf.worker.js","fuente-400.ttf","fuente-600.ttf","manifest.webmanifest","icono-192.png","icono-512.png"];
+const V='facturas-ee1b0279e1',A=["./","index.html","estilo.css","app.js","pdfjs.js","pdf.worker.js","fuente-400.ttf","fuente-600.ttf","manifest.webmanifest","icono-192.png","icono-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('facturas-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>{if(r)return r;/* otra app del mismo dominio puede borrar la copia: se rehace entera */e.waitUntil(caches.open(V).then(c=>c.addAll(A)).catch(()=>{}));return fetch(e.request)}))});
